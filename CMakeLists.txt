@@ -5,7 +5,6 @@ set(CMAKE_CXX_STANDARD 20)
 
 find_package(OpenGL REQUIRED)
 find_package(glfw3  3.3 REQUIRED)
-find_package(GLEW        REQUIRED)
 
 add_executable(particle_sim
     main.cpp
@@ -13,14 +12,14 @@ add_executable(particle_sim
     src/Renderer.cpp
     src/Grid.cpp
     src/Simulation.cpp
+    glad/src/glad.c
 )
 
-target_include_directories(particle_sim PRIVATE src)
+target_include_directories(particle_sim PRIVATE src glad/include)
 
 target_link_libraries(particle_sim PRIVATE
     OpenGL::GL
     glfw
-    GLEW::GLEW
 )
 
 file(COPY shaders DESTINATION ${CMAKE_BINARY_DIR})

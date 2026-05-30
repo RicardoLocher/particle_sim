@@ -1,7 +1,7 @@
 #pragma once
-#include <GL/glew.h>
 #include <cstddef>
 #include "Particle.hpp"
+#include <glad/glad.h>
 
 class Renderer {
 public:

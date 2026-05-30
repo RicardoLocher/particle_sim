@@ -1,5 +1,5 @@
 #pragma once
-#include <GL/glew.h>
+#include <glad/glad.h>
 #include <string>
 
 // Compiles and links a GLSL vertex + fragment shader pair.

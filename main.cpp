@@ -1,7 +1,7 @@
 #include <algorithm>
 #include <chrono>
 #include <iostream>
-#include <GL/glew.h>
+#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 #include "src/Renderer.hpp"
@@ -72,10 +72,20 @@ int main() {
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1); // vsync
 
-    if (glewInit() != GLEW_OK) {
-        std::cerr << "Failed to init GLEW\n";
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+        std::cerr << "Failed to initialize GLAD\n";
+        glfwDestroyWindow(window);
+        glfwTerminate();
         return 1;
     }
+
+    std::cout << "OpenGL Version: "
+              << glGetString(GL_VERSION)
+              << '\n';
+
+    std::cout << "Renderer: "
+              << glGetString(GL_RENDERER)
+              << '\n';
 
     std::cout << "OpenGL " << glGetString(GL_VERSION) << "\n";
 

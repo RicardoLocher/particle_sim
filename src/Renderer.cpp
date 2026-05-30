@@ -6,6 +6,7 @@
 #include <vector>
 #include <cmath>
 #include <iostream>
+#include <glad/glad.h>
 
 static constexpr int   CIRCLE_SEGMENTS = 48;
 static constexpr float TAU             = 6.28318530718f;
